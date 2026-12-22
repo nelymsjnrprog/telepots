@@ -1,7 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Message, GroundingMetadata } from '../types';
-import { sendMessage, generateSpeech, transcribeAudio } from '../services/gemini';
-import { decodeBase64, decodeAudioData } from '../services/audioUtils';
+import { sendMessage, generateSpeech, transcribeAudio } from '../services/openai';
 
 interface ChatModeProps {
   onSwitchToLive: () => void;
@@ -219,12 +218,9 @@ export const ChatMode: React.FC<ChatModeProps> = ({ onSwitchToLive }) => {
     try {
       const base64 = await generateSpeech(text);
       if (base64) {
-        const audioContext = new (window.AudioContext || (window as any).webkitAudioContext)();
-        const buffer = await decodeAudioData(decodeBase64(base64), audioContext);
-        const source = audioContext.createBufferSource();
-        source.buffer = buffer;
-        source.connect(audioContext.destination);
-        source.start();
+        const bytes = Uint8Array.from(atob(base64), (char) => char.charCodeAt(0));
+        const audio = new Audio(URL.createObjectURL(new Blob([bytes], { type: "audio/mpeg" })));
+        await audio.play();
       }
     } catch (e) {
       console.error("TTS Playback Failed", e);

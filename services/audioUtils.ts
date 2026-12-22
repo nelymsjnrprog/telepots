@@ -1,7 +1,5 @@
-import { Blob } from "@google/genai";
-
-export const AUDIO_SAMPLE_RATE = 24000; // Output sample rate
-export const INPUT_SAMPLE_RATE = 16000; // Input sample rate for Gemini
+export const AUDIO_SAMPLE_RATE = 24000;
+export const INPUT_SAMPLE_RATE = 16000;
 
 // Convert Base64 string to Uint8Array
 export function decodeBase64(base64: string): Uint8Array {
